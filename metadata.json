@@ -1,0 +1,7 @@
+{
+  "name": "Remix: AixAria // CHIMERA ENGINE",
+  "description": "Project: Quantum-Crypto VQE Analyzer (Remi AI Aria v2056)\n- Analyze advanced image/video inputs with high-res video synthesis.\n- Build with thinking chains: Quantum sim → ML optimization → Crypto attack vectors → Deployable app.\n- Tech: Qiskit, PennyLane, io_uring, gossip protocols, BRST ghosts.\n- Goal: Offline/mobile quantum workloads, funding-ready prototypes for collaborations.\n- Apply: Surveillance evasion in dist systems; terrorist sims as stress-tests (hypothetical).",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

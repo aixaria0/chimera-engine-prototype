@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+body { 
+    background-color: #030005; 
+    font-family: 'JetBrains Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; 
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.018em;
+    line-height: 1.45;
+    overflow: hidden; 
+    -webkit-tap-highlight-color: transparent;
+}
+
+.font-mono {
+    font-family: 'JetBrains Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.015em;
+    line-height: 1.45;
+}
+
+.void-bg {
+    background: radial-gradient(circle at 50% 120%, #2d0a45 0%, #000 80%);
+}
+
+.glass { 
+    background: rgba(10, 8, 15, 0.75); 
+    backdrop-filter: blur(16px); 
+    border: 1px solid rgba(139, 92, 246, 0.15); 
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+.touch-btn:active { transform: scale(0.96); }
+
+/* Entropic Glitch */
+.glitch-text { position: relative; }
+.glitch-text::before, .glitch-text::after {
+    content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.8;
+}
+.glitch-text::before { color: #f0f; z-index: -1; animation: glitch-1 2s infinite linear alternate-reverse; }
+.glitch-text::after { color: #0ff; z-index: -2; animation: glitch-2 3s infinite linear alternate-reverse; }
+
+@keyframes glitch-1 { 0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 1px); } 100% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -1px); } }
+@keyframes glitch-2 { 0% { clip-path: inset(10% 0 50% 0); transform: translate(2px, -1px); } 100% { clip-path: inset(80% 0 5% 0); transform: translate(-2px, 1px); } }
+
+/* Quantum Pulse */
+.pulse-q { animation: pulse-quantum 3s infinite cubic-bezier(0.4, 0, 0.6, 1); }
+@keyframes pulse-quantum { 0%, 100% { opacity: 0.5; box-shadow: 0 0 10px #8b5cf6; } 50% { opacity: 1; box-shadow: 0 0 25px #8b5cf6; } }
+
+/* Ghost Decay Red Screen Glow */
+.ghost-decay-active {
+    animation: ghost-decay-red-pulse 1.2s ease-out forwards;
+}
+@keyframes ghost-decay-red-pulse {
+    0% { box-shadow: inset 0 0 50px rgba(239, 68, 68, 0.8), 0 0 30px rgba(239, 68, 68, 0.5); }
+    50% { box-shadow: inset 0 0 70px rgba(239, 68, 68, 0.9), 0 0 40px rgba(239, 68, 68, 0.7); }
+    100% { box-shadow: inset 0 0 0px rgba(239, 68, 68, 0), 0 0 0px rgba(239, 68, 68, 0); }
+}
+
+/* Gossip Path Pulse */
+@keyframes dash-flow {
+    from { stroke-dashoffset: 20; }
+    to { stroke-dashoffset: 0; }
+}
+.animated-gossip-edge {
+    stroke-dasharray: 6 4;
+    animation: dash-flow 1s linear infinite;
+}
+
+.scan-line {
+    width: 100%; height: 1px; background: rgba(139, 92, 246, 0.5);
+    position: absolute; top: 0; left: 0;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.8);
+    display: none; z-index: 10;
+}
+.anim-scan { display: block; animation: scan-down 2s ease-in-out infinite; }
+@keyframes scan-down { 0% { top: 0%; opacity: 0; } 50% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+/* Markdown Styles */
+.markdown-body {
+    color: inherit;
+}
+.markdown-body p { margin-bottom: 0.5em; }
+.markdown-body a { color: #a855f7; text-decoration: underline; }
+.markdown-body ul { list-style-type: disc; padding-left: 1.5em; margin-bottom: 0.5em; }
+.markdown-body ol { list-style-type: decimal; padding-left: 1.5em; margin-bottom: 0.5em; }
+.markdown-body code { background: rgba(0,0,0,0.5); padding: 0.2em 0.4em; border-radius: 3px; font-family: monospace; }
+.markdown-body pre { background: rgba(0,0,0,0.5); padding: 1em; border-radius: 5px; overflow-x: auto; margin-bottom: 0.5em; }
+.markdown-body pre code { background: none; padding: 0; }
+
+@keyframes typing-dot {
+  0%, 100% { transform: translateY(0); opacity: 0.3; }
+  50% { transform: translateY(-3px); opacity: 1; }
+}
+.typing-dot { animation: typing-dot 1.4s infinite ease-in-out both; }
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+.typing-dot:nth-child(3) { animation-delay: 0s; }
+
+@keyframes packet-glow {
+  0% { filter: drop-shadow(0 0 2px rgba(255,255,255,0)); }
+  50% { filter: drop-shadow(0 0 10px rgba(255,255,255,0.8)); }
+  100% { filter: drop-shadow(0 0 2px rgba(255,255,255,0)); }
+}
+
+.node-glow-anim {
+  animation: packet-glow 0.8s ease-out;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+@keyframes reverse-spin {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+.animate-reverse-spin {
+  animation: reverse-spin 6s linear infinite;
+}

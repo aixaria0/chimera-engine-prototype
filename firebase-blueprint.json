@@ -1,0 +1,89 @@
+{
+  "entities": {
+    "Chat": {
+      "title": "Chat",
+      "description": "A chat session",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID" },
+        "title": { "type": "string" },
+        "createdAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["userId", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A message in a chat",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["role", "text", "createdAt"]
+    },
+    "GeneratedAsset": {
+      "title": "GeneratedAsset",
+      "description": "Metadata for a generated image or video",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["image", "video"] },
+        "prompt": { "type": "string" },
+        "url": { "type": "string" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["userId", "type", "prompt", "url", "createdAt"]
+    },
+    "UserPreference": {
+      "title": "UserPreference",
+      "description": "User specific preferences and session states",
+      "type": "object",
+      "properties": {
+        "activeChatId": { "type": "string" },
+        "draftInput": { "type": "string" }
+      },
+      "required": []
+    },
+    "SimulationConfig": {
+      "title": "SimulationConfig",
+      "description": "User dashboard state and telemetry configuration",
+      "type": "object",
+      "properties": {
+        "updatedAt": { "type": "string" },
+        "coherenceThreshold": { "type": "number" },
+        "simulationSpeed": { "type": "number" },
+        "autoCleanupEnabled": { "type": "boolean" },
+        "keepAliveThreshold": { "type": "number" }
+      },
+      "required": []
+    }
+  },
+  "firestore": {
+    "/chats/{chatId}": {
+      "schema": { "$ref": "Chat" },
+      "description": "User chat sessions"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "Message" },
+      "description": "Messages within a chat session"
+    },
+    "/assets/{assetId}": {
+      "schema": { "$ref": "GeneratedAsset" },
+      "description": "Generated images and videos"
+    },
+    "/user_preferences/{userId}": {
+      "schema": { "$ref": "UserPreference" },
+      "description": "User preferences and active session states"
+    },
+    "/simulation_configs/{configId}": {
+      "schema": { "$ref": "SimulationConfig" },
+      "description": "User dashboard state and telemetry configuration"
+    },
+    "/test/{docId}": {
+      "schema": { "$ref": "UserPreference" },
+      "description": "Test connection endpoint"
+    }
+  }
+}
