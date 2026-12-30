@@ -1,40 +1,39 @@
-# chimera-engine-prototype
+# CHIMERA Engine Prototype
 
-A historical CHIMERA engine prototype, retained as a React/Vite research interface.
+A React and TypeScript research dashboard combining quantum simulation, market-model visualizations, and system diagnostics. It preserves an early CHIMERA interface for exploring how these research modules fit together.
 
-## Status and scope
+**Source preview:** [sunaria.si/chimera-engine-prototype](https://sunaria.si/chimera-engine-prototype/)
 
-Its package identifies version 0.0.0 and is marked private for package publication. That does not change the visibility of this repository. This snapshot is not identified as a stable release.
+## Explore the prototype
 
-Reviewed source baseline: [`19cdf7cbe3a5`](https://github.com/aixaria0/chimera-engine-prototype/tree/19cdf7cbe3a54f2c023b0e0c518d7f573a59c501). This records the source state before this documentation change.
+- **Quantum simulation:** circuit and state-related views, decoherence, fidelity and entropy visualizations.
+- **Market research:** portfolio, risk, backtesting and price-prediction interface components.
+- **Diagnostics:** performance, event and system-monitoring panels.
+- **Research interface:** chat, tutorial and command palette modules.
 
-## Repository structure
+## Repository map
 
 | Path | Role |
 | --- | --- |
-| `src/` | Application source tree |
-| `index.html` | Application HTML entry point |
-| `package.json`, `package-lock.json`, `bun.lock` | Package definition and dependency lockfiles |
-| `vite.config.ts`, `tsconfig.json` | Application build and TypeScript configuration |
-| `CONTRIBUTING.md` | Existing contribution guide |
-| `.github/` | Repository automation configuration |
+| `src/modules/` | Application pages |
+| `src/components/` | Visualizations and interface panels |
+| `src/lib/quantumCore.ts` | Quantum-related computation |
+| `src/test/quantumCore.test.ts` | Quantum core tests |
+| `package.json`, lockfiles | Build and dependency manifests |
 
-## Package-defined script inventory
+## Development and validation
 
-The reviewed package declares these script identifiers: `dev`, `build`, `preview`, `clean`, `test`, `lint`.
+The package defines:
 
-These are existing package metadata, not a runbook or a report of successful execution.
+- `npm run lint` — TypeScript check.
+- `npm test` — Vitest suite.
+- `npm run build` — Vite production build.
+- `npm run preview` — local preview of a build.
 
-## Verification and limitations
+Use an isolated checkout, install dependencies from the reviewed lockfile, and check integration requirements before starting the development server. This prototype is version 0.0.0 in its package manifest. Its research views do not establish live-market performance or quantum-hardware measurements.
 
-- The reviewed default-branch commit had a successful GitHub check rollup; check scope and current reproducibility were not independently revalidated.
-- No build, test, application execution, deployment, or scientific validation was performed for this documentation overview.
-- No product, production, or security readiness claim is made by this overview.
+## Source verification and Pages
 
-## License
+The [source-validation workflow](.github/workflows/static.yml) checks that the tracked source manifest matches the committed bytes. GitHub Pages publishes separately from the main branch root. [Source validation](https://github.com/aixaria0/chimera-engine-prototype/actions/runs/52852604832) and the [Pages deployment](https://github.com/aixaria0/chimera-engine-prototype/actions/runs/52852602952) both succeeded at commit `b3229a7d513f277cc91aa1e96e5ca986508961db`. The public HTTPS source preview returned HTTP 200. These checks establish tracked source integrity and hosting availability; they do not substitute for a compiled application build or browser-interaction test.
 
-No license file was identified in the reviewed repository root. Consult the repository's applicable licensing terms before reuse or redistribution.
-
-## Contribution notes
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the retained contribution guide.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution guide. Consult the applicable repository licensing terms before redistribution.
